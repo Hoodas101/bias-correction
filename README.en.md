@@ -4,7 +4,7 @@
 
 [简体中文](README.md) | **English**
 
-**Version**: v1.2.0 | **Updated**: 2026-10-20 | **License**: MIT
+**Version**: v1.3.0 | **Updated**: 2026-12-16 | **License**: MIT
 
 ## What is this
 
@@ -133,9 +133,10 @@ cp ~/.cc-switch/skills/bias-correction/AGENTS.md /path/to/your/project/AGENTS.md
 
 ```
 bias-correction/
-├── SKILL.md    ← Main file: trigger criteria + review protocol + Top 12 quick reference + decision tree
+├── SKILL.md    ← Ultra-compact entry: boundary + rules + stop gate (447 B, <= 450 B budget)
+├── scripts/    ← Single-source lint & AGENTS generator / 30-day JSONL log / orthogonal router
 ├── BIASES.md   ← Extension: full 39-bias quick reference (loaded on demand)
-├── AGENTS.md   ← Cross-platform format (Codex/Cline/Continue/Cursor)
+├── AGENTS.md   ← Auto-generated from SKILL.md by scripts/enforce_bias_lints.py
 ├── install.sh  ← One-line install script
 ├── README.md   ← Chinese version (default)
 ├── README.en.md ← This file

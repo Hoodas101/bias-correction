@@ -4,7 +4,7 @@
 
 **简体中文** | [English](README.en.md)
 
-**版本**：v1.2.0 | **更新**：2026-10-20 | **许可证**：MIT
+**版本**：v1.3.0 | **更新**：2026-12-16 | **许可证**：MIT
 
 ## 这是什么
 
@@ -131,9 +131,10 @@ cp ~/.cc-switch/skills/bias-correction/AGENTS.md /path/to/your/project/AGENTS.md
 
 ```
 bias-correction/
-├── SKILL.md    ← 主文件：触发判据 + 审查协议 + Top 12 速查 + 决策树
+├── SKILL.md    ← 极简入口：边界 + 规则 + 停机门禁（447 B，<= 450 B 预算）
+├── scripts/    ← 单源 Lint 与 AGENTS 生成器 / 30 天 JSONL 决策日志 / 正交路由器
 ├── BIASES.md   ← 扩展：39 个偏误完整速查（按需加载）
-├── AGENTS.md   ← 跨平台格式（Codex/Cline/Continue/Cursor）
+├── AGENTS.md   ← 由 scripts/enforce_bias_lints.py 自动生成（Codex/Cline/Cursor）
 ├── install.sh  ← 一键安装脚本
 ├── README.md   ← 中文版（默认）
 ├── README.en.md ← English version

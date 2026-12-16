@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.3.0] - 2026-12-16
+
+### 架构升级：450 B 极简入口 + 单源 AGENTS.md 生成 + 确定性脚本套件
+
+- **`SKILL.md` 极致瘦身（8.5 KB → 447 B）**：常驻入口压缩至 450 B 字节预算内，聚焦前提漏洞审查、纯事实旁路、限 1–2 个偏误与「有没有可能……」切入停机规则
+- **新增 `scripts/` 工程化脚本套件**：
+  - `scripts/enforce_bias_lints.py`：静态字节预算、内部编号泄露拦截、与 `SKILL.md` 单源同步生成 `AGENTS.md`
+  - `scripts/decision_log.py`：30 天决策校准日志（append-only JSONL 持久化，替代易失性纯对话记录）
+  - `scripts/skill_router.py`：`bias-correction` × `thinking-models` 正交 4 象限零冲突路由器（`NONE | BC_ONLY | TM_ONLY | BC_GATE_THEN_TM`）
+- **`AGENTS.md` 自动生成**：由 `scripts/enforce_bias_lints.py` 从 `SKILL.md` 自动生成，消除跨平台规则漂移
+
 ## [1.2.0] - 2026-10-20
 
 ### 本地优化（Qoder）

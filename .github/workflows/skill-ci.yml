@@ -1,0 +1,26 @@
+name: Bias Correction Skill CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-invariants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Static SKILL.md byte, path & schema gate
+        run: python3 scripts/enforce_bias_lints.py --skill SKILL.md
+      - name: Verify single-source AGENTS.md sync
+        run: python3 scripts/enforce_bias_lints.py --check-agents-sync SKILL.md AGENTS.md
+      - name: Bias linter invariant self-tests
+        run: python3 scripts/enforce_bias_lints.py --self-test
+      - name: Zero-conflict router & collaboration lint tests
+        run: python3 scripts/skill_router.py --self-test
+      - name: Persistent 30-day decision log self-tests
+        run: python3 scripts/decision_log.py --self-test
